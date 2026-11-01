@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Новая вкладка</title>
+<link rel="icon" href="icon16.png">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div id="bg"><video id="bgVideo" autoplay loop muted playsinline></video></div>
+<div id="dim"></div>
+
+<main id="center"><div id="grid"></div></main>
+
+<button id="gear" title="Настройки">✎</button>
+
+<aside id="panel" class="hidden">
+  <header><b>Настройки</b><button id="closePanel">✕</button></header>
+
+  <section>
+    <h4>Фон</h4>
+    <label class="row">Цвет <input type="color" id="bgColor"></label>
+    <div class="row">
+      <button id="pickFile">Загрузить картинку / гифку / видео</button>
+      <input type="file" id="file" accept="image/*,video/mp4,video/webm" hidden>
+    </div>
+    <div class="row"><input type="text" id="bgUrl" placeholder="или ссылка на картинку/гифку"></div>
+    <div class="row"><button id="removeBg">Убрать фон</button></div>
+    <label class="col">Размытие: <span id="blurV"></span>px<input type="range" id="blur" min="0" max="60"></label>
+    <label class="col">Затемнение: <span id="dimV"></span>%<input type="range" id="dimR" min="0" max="90"></label>
+  </section>
+
+  <section>
+    <h4>Сетка</h4>
+    <label class="col">Сайтов в ряд: <span id="colsV"></span><input type="range" id="cols" min="1" max="20"></label>
+    <label class="col">Размер иконки: <span id="sizeV"></span>px<input type="range" id="size" min="28" max="140"></label>
+    <label class="col">Ширина ячейки: <span id="cellV"></span>px<input type="range" id="cell" min="60" max="260"></label>
+    <label class="col">Отступ между рядами: <span id="rowgapV"></span>px<input type="range" id="rowgap" min="0" max="120"></label>
+    <label class="col">Размер подписи: <span id="labV"></span>px<input type="range" id="lab" min="8" max="24"></label>
+    <label class="row"><input type="checkbox" id="showLabels"> Показывать подписи</label>
+  </section>
+
+  <section>
+    <h4>Сайты</h4>
+    <p class="hint">Пока панель открыта: клик по плитке — изменить, перетаскивай чтобы поменять порядок, «+» — добавить.</p>
+    <div class="row"><button id="exportBtn">Экспорт</button><button id="importBtn">Импорт</button>
+    <input type="file" id="importFile" accept="application/json" hidden></div>
+  </section>
+</aside>
+
+<dialog id="dlg">
+  <form method="dialog" id="siteForm">
+    <h3 id="dlgTitle">Сайт</h3>
+    <label>Название<input type="text" id="sName"></label>
+    <label>Ссылка<input type="text" id="sUrl" placeholder="https://..."></label>
+    <label>Своя иконка (ссылка, необязательно)<input type="text" id="sIcon"></label>
+    <div class="btns">
+      <button type="button" id="sDel" class="danger">Удалить</button>
+      <span style="flex:1"></span>
+      <button type="button" id="sCancel">Отмена</button>
+      <button type="submit" id="sSave">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="newtab.js"></script>
+</body>
+</html>
